@@ -4,7 +4,7 @@ public import OCI_Distribution
 public import OCI_Image
 
 extension Docker {
-    public struct Container: Sendable, Equatable {
+    public struct Container: Sendable, Hashable {
         public let name: Swift.String
         public let image: OCI.Distribution.Reference
         public let network: Swift.String

@@ -97,21 +97,21 @@ struct `Docker Tests` {
     }
 
     @Test
-    func `an image is built in its folder, pushed and named by its digest`() throws {
+    func `an image is built in its folder with its contexts and labels in order, pushed and named by its digest`() throws {
         let calls = Calls()
         let docker = calls.docker(saying: "\(Self.digest)\nproduct:new\n")
         try docker.build(
             try Self.image(),
             platform: try .init("linux/amd64"),
-            contexts: ["binary": ".build/image"],
-            labels: ["release.tree": "c1"],
+            contexts: ["binary": ".build/image", "assets": "public"],
+            labels: ["release.tree": "c1", "release.commit": "d2"],
             in: "/r/server"
         )
         try docker.push(try Self.image())
         #expect(try docker.digests(of: "ghcr.io/owner/product:new") == [try Self.image(Self.digest)])
         #expect(
             calls.lines.first
-                == "docker build --quiet --platform linux/amd64 --build-context binary=.build/image --label release.tree=c1 -t ghcr.io/owner/product:new ."
+                == "docker build --quiet --platform linux/amd64 --build-context assets=public --build-context binary=.build/image --label release.commit=d2 --label release.tree=c1 -t ghcr.io/owner/product:new ."
         )
         #expect(calls.folders == ["/r/server", nil, nil])
     }
