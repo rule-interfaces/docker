@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-interfaces/docker", branch: "main")`
 - `.product(name: "Docker", package: "docker")`
-- `.product(name: "Docker Release", package: "docker")`
+- `.product(name: "Docker Release", package: "docker")`, which needs `traits: ["Release"]` on the `.package` line
 
 ## Products
 
