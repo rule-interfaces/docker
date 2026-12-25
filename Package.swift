@@ -33,6 +33,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Server", condition: .when(traits: ["Release"]))]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -48,6 +49,7 @@ let package = Package(
                 .product(name: "OCI Image", package: "oci-image"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
