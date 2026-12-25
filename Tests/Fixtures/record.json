@@ -495,6 +495,10 @@
     "PUT /containers/{id}/archive": "containers.archive.replace(id:_:_:)",
     "PUT /volumes/{name}": "volumes.replace(name:_:_:)"
   },
+  "placeholders": [
+    "/paths/~1swarm~1unlock/post/parameters/0/schema/example/UnlockKey",
+    "/paths/~1swarm~1unlockkey/get/responses/200/schema/example/UnlockKey"
+  ],
   "types": {
     "AttestationStatement": "AttestationStatement",
     "AuthResponse": "AuthResponse",
