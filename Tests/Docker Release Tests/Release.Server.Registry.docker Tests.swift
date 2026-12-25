@@ -9,7 +9,7 @@
     struct `Release.Server.Registry.docker Tests` {
         static let digest = "ghcr.io/owner/product@sha256:" + Swift.String(repeating: "ab", count: 32)
 
-        static let tree = Swift.String(repeating: "c1", count: 20)
+        static let commit = Swift.String(repeating: "c1", count: 20)
 
         final class Calls: Sendable {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
@@ -49,21 +49,21 @@
         }
 
         @Test
-        func `the image kept for a tree is the one Docker lists under its label`() throws {
+        func `the image kept for a commit is the one Docker lists under its label`() throws {
             let calls = Calls()
-            let tree = try Git.Object.ID(Self.tree)
-            #expect(try calls.registry(saying: "ghcr.io/owner/product:a\n").kept(tree: tree) == (try OCI.Distribution.Reference("ghcr.io/owner/product:a")))
-            #expect(calls.lines.first?.contains("--filter label=release.tree=\(Self.tree)") == true)
+            let commit = try Git.Object.ID(Self.commit)
+            #expect(try calls.registry(saying: "ghcr.io/owner/product:a\n").kept(commit: commit) == (try OCI.Distribution.Reference("ghcr.io/owner/product:a")))
+            #expect(calls.lines.first?.contains("--filter label=release.commit=\(Self.commit)") == true)
         }
 
         @Test
-        func `an image is built with its tree and pushed under its digest`() throws {
+        func `an image is built with its commit and pushed under its digest`() throws {
             let calls = Calls()
             let tag = try OCI.Distribution.Reference("ghcr.io/owner/product:new")
             let registry = try calls.registry(saying: Self.digest)
-            try registry.build(tag, tree: try Git.Object.ID(Self.tree))
+            try registry.build(tag, commit: try Git.Object.ID(Self.commit))
             #expect(try registry.push(tag) == (try OCI.Distribution.Reference(Self.digest)))
-            #expect(calls.lines.first?.hasPrefix("docker build --quiet --platform linux/amd64 --build-context binary=.build/image --label release.tree=") == true)
+            #expect(calls.lines.first?.hasPrefix("docker build --quiet --platform linux/amd64 --build-context binary=.build/image --label release.commit=") == true)
         }
 
         @Test
@@ -74,7 +74,7 @@
             #expect(throws: Release.Server.Cause("\(unnamed):\nexit status 1")) { try Calls().registry(failing: "inspect").push(tag) }
             #expect(throws: Release.Server.Cause("exit status 1")) { try Calls().registry(failing: "push").push(tag) }
             #expect(throws: Release.Server.Cause("exit status 1")) {
-                try Calls().registry(failing: "build").build(tag, tree: try Git.Object.ID(`Release.Server.Registry.docker Tests`.tree))
+                try Calls().registry(failing: "build").build(tag, commit: try Git.Object.ID(`Release.Server.Registry.docker Tests`.commit))
             }
         }
 

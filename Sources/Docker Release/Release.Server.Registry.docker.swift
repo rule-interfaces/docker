@@ -6,7 +6,7 @@
         public static func docker(_ docker: Docker.API, server: Release.Server, package: Path::Path) -> Self {
             Self(
                 kept: { input in
-                    docker.images(of: server.image, label: "\(label)=\(input.tree)").lazy
+                    docker.images(of: server.image, label: "\(label)=\(input.commit)").lazy
                         .compactMap(OCI.Distribution.Reference.init(rawValue:))
                         .first
                 },
@@ -16,7 +16,7 @@
                             input.tag,
                             platform: server.platform,
                             contexts: ["binary": ".build/image"],
-                            labels: [label: "\(input.tree)"],
+                            labels: [label: "\(input.commit)"],
                             in: package
                         )
                     } catch {
@@ -63,7 +63,7 @@
             )
         }
 
-        static let label = "release.tree"
+        static let label = "release.commit"
 
         static let previous = "previous"
 
