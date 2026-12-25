@@ -14,9 +14,11 @@ let package = Package(
     products: [
         .library(name: "Docker", targets: ["Docker"]),
         .library(name: "Docker Release", targets: ["Docker Release"]),
+        .library(name: "Docker Engine", targets: ["Docker Engine"]),
     ],
     traits: [
-        .trait(name: "Release", description: "Docker Release: the registry and engine contracts of release's server release, answered by Docker on this machine")
+        .trait(name: "Release", description: "Docker Release: the registry and engine contracts of release's server release, answered by Docker on this machine"),
+        .trait(name: "Generator", description: "Docker Generator: writes Sources/Docker.Engine/Generated from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -34,6 +36,18 @@ let package = Package(
             traits: [.trait(name: "Server", condition: .when(traits: ["Release"]))]
         ),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/http", branch: "main"),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/openapi",
+            branch: "main",
+            traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
+        ),
     ],
     targets: [
         .target(
@@ -57,6 +71,46 @@ let package = Package(
             dependencies: [
                 .target(name: "Docker"),
                 .product(name: "Release Server", package: "release", condition: .when(traits: ["Release"])),
+            ]
+        ),
+        .target(
+            name: "Docker Engine",
+            dependencies: [
+                .target(name: "Docker"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Form", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "HTTP Router JSON", package: "http-router"),
+                .product(name: "HTTP Router Reply", package: "http-router"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+                .product(name: "Form", package: "form"),
+                .product(name: "Form Macros", package: "form"),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ],
+            path: "Sources/Docker.Engine"
+        ),
+        .executableTarget(
+            name: "Docker Generator",
+            dependencies: [
+                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
+            ]
+        ),
+        .testTarget(
+            name: "Docker Engine Tests",
+            dependencies: [
+                .target(name: "Docker Engine"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
