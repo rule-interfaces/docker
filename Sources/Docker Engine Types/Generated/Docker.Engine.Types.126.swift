@@ -6,15 +6,15 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ContainerStatus: Hashable, Sendable, JSON.Coded {
         @Named("ContainerID")
-        public var containerID: String?
+        public var containerId: String?
         @Named("PID")
-        public var pID: Int64?
+        public var pid: Int64?
         @Named("ExitCode")
         public var exitCode: Int64?
 
-        public init(containerID: String? = nil, pID: Int64? = nil, exitCode: Int64? = nil) {
-            self.containerID = containerID
-            self.pID = pID
+        public init(containerId: String? = nil, pid: Int64? = nil, exitCode: Int64? = nil) {
+            self.containerId = containerId
+            self.pid = pid
             self.exitCode = exitCode
         }
     }

@@ -45,7 +45,7 @@ extension Docker.Engine {
         @Named("AppArmorProfile")
         public var appArmorProfile: String?
         @Named("ExecIDs")
-        public var execIDs: [String]?
+        public var execIds: [String]?
         @Named("HostConfig")
         public var hostConfig: Docker.Engine.HostConfig?
         @Named("GraphDriver")
@@ -82,7 +82,7 @@ extension Docker.Engine {
             mountLabel: String? = nil,
             processLabel: String? = nil,
             appArmorProfile: String? = nil,
-            execIDs: [String]? = nil,
+            execIds: [String]? = nil,
             hostConfig: Docker.Engine.HostConfig? = nil,
             graphDriver: Docker.Engine.DriverData? = nil,
             storage: Docker.Engine.Storage? = nil,
@@ -110,7 +110,7 @@ extension Docker.Engine {
             self.mountLabel = mountLabel
             self.processLabel = processLabel
             self.appArmorProfile = appArmorProfile
-            self.execIDs = execIDs
+            self.execIds = execIds
             self.hostConfig = hostConfig
             self.graphDriver = graphDriver
             self.storage = storage

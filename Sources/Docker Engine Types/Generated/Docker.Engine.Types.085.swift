@@ -6,12 +6,12 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct EventActor: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Attributes")
         public var attributes: [String: String]?
 
-        public init(iD: String? = nil, attributes: [String: String]? = nil) {
-            self.iD = iD
+        public init(id: String? = nil, attributes: [String: String]? = nil) {
+            self.id = id
             self.attributes = attributes
         }
     }

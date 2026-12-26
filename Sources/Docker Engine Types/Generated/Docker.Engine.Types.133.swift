@@ -6,13 +6,13 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SubnetStatus: Hashable, Sendable, JSON.Coded {
         @Named("IPsInUse")
-        public var iPsInUse: UInt64?
+        public var ipsInUse: UInt64?
         @Named("DynamicIPsAvailable")
-        public var dynamicIPsAvailable: UInt64?
+        public var dynamicIpsAvailable: UInt64?
 
-        public init(iPsInUse: UInt64? = nil, dynamicIPsAvailable: UInt64? = nil) {
-            self.iPsInUse = iPsInUse
-            self.dynamicIPsAvailable = dynamicIPsAvailable
+        public init(ipsInUse: UInt64? = nil, dynamicIpsAvailable: UInt64? = nil) {
+            self.ipsInUse = ipsInUse
+            self.dynamicIpsAvailable = dynamicIpsAvailable
         }
     }
 }

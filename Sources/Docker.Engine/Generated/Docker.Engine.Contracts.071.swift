@@ -61,8 +61,8 @@ extension Docker.Engine.Path.Containers.Item {
         ulimits: [DockerEngineContracts.API.Containers.Request.Update.Ulimits]? = nil,
         cpuCount: Int64? = nil,
         cpuPercent: Int64? = nil,
-        iOMaximumIOps: Int64? = nil,
-        iOMaximumBandwidth: Int64? = nil,
+        ioMaximumIops: Int64? = nil,
+        ioMaximumBandwidth: Int64? = nil,
         restartPolicy: Docker.Engine.RestartPolicy? = nil
     ) async throws(Docker.Engine.Failure) -> Docker.Engine.ContainerUpdateResponse {
         try await self.contract.containers.update(
@@ -96,8 +96,8 @@ extension Docker.Engine.Path.Containers.Item {
                 ulimits: ulimits,
                 cpuCount: cpuCount,
                 cpuPercent: cpuPercent,
-                iOMaximumIOps: iOMaximumIOps,
-                iOMaximumBandwidth: iOMaximumBandwidth,
+                ioMaximumIops: ioMaximumIops,
+                ioMaximumBandwidth: ioMaximumBandwidth,
                 restartPolicy: restartPolicy
             )
         )

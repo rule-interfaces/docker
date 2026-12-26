@@ -12,13 +12,13 @@ extension Docker.Engine {
         @Named("Issuer")
         public var issuer: String?
         @Named("BuildSignerURI")
-        public var buildSignerURI: String?
+        public var buildSignerUri: String?
         @Named("BuildSignerDigest")
         public var buildSignerDigest: String?
         @Named("RunnerEnvironment")
         public var runnerEnvironment: String?
         @Named("SourceRepositoryURI")
-        public var sourceRepositoryURI: String?
+        public var sourceRepositoryUri: String?
         @Named("SourceRepositoryDigest")
         public var sourceRepositoryDigest: String?
         @Named("SourceRepositoryRef")
@@ -26,17 +26,17 @@ extension Docker.Engine {
         @Named("SourceRepositoryIdentifier")
         public var sourceRepositoryIdentifier: String?
         @Named("SourceRepositoryOwnerURI")
-        public var sourceRepositoryOwnerURI: String?
+        public var sourceRepositoryOwnerUri: String?
         @Named("SourceRepositoryOwnerIdentifier")
         public var sourceRepositoryOwnerIdentifier: String?
         @Named("BuildConfigURI")
-        public var buildConfigURI: String?
+        public var buildConfigUri: String?
         @Named("BuildConfigDigest")
         public var buildConfigDigest: String?
         @Named("BuildTrigger")
         public var buildTrigger: String?
         @Named("RunInvocationURI")
-        public var runInvocationURI: String?
+        public var runInvocationUri: String?
         @Named("SourceRepositoryVisibilityAtSigning")
         public var sourceRepositoryVisibilityAtSigning: String?
 
@@ -44,37 +44,37 @@ extension Docker.Engine {
             certificateIssuer: String? = nil,
             subjectAlternativeName: String? = nil,
             issuer: String? = nil,
-            buildSignerURI: String? = nil,
+            buildSignerUri: String? = nil,
             buildSignerDigest: String? = nil,
             runnerEnvironment: String? = nil,
-            sourceRepositoryURI: String? = nil,
+            sourceRepositoryUri: String? = nil,
             sourceRepositoryDigest: String? = nil,
             sourceRepositoryRef: String? = nil,
             sourceRepositoryIdentifier: String? = nil,
-            sourceRepositoryOwnerURI: String? = nil,
+            sourceRepositoryOwnerUri: String? = nil,
             sourceRepositoryOwnerIdentifier: String? = nil,
-            buildConfigURI: String? = nil,
+            buildConfigUri: String? = nil,
             buildConfigDigest: String? = nil,
             buildTrigger: String? = nil,
-            runInvocationURI: String? = nil,
+            runInvocationUri: String? = nil,
             sourceRepositoryVisibilityAtSigning: String? = nil
         ) {
             self.certificateIssuer = certificateIssuer
             self.subjectAlternativeName = subjectAlternativeName
             self.issuer = issuer
-            self.buildSignerURI = buildSignerURI
+            self.buildSignerUri = buildSignerUri
             self.buildSignerDigest = buildSignerDigest
             self.runnerEnvironment = runnerEnvironment
-            self.sourceRepositoryURI = sourceRepositoryURI
+            self.sourceRepositoryUri = sourceRepositoryUri
             self.sourceRepositoryDigest = sourceRepositoryDigest
             self.sourceRepositoryRef = sourceRepositoryRef
             self.sourceRepositoryIdentifier = sourceRepositoryIdentifier
-            self.sourceRepositoryOwnerURI = sourceRepositoryOwnerURI
+            self.sourceRepositoryOwnerUri = sourceRepositoryOwnerUri
             self.sourceRepositoryOwnerIdentifier = sourceRepositoryOwnerIdentifier
-            self.buildConfigURI = buildConfigURI
+            self.buildConfigUri = buildConfigUri
             self.buildConfigDigest = buildConfigDigest
             self.buildTrigger = buildTrigger
-            self.runInvocationURI = runInvocationURI
+            self.runInvocationUri = runInvocationUri
             self.sourceRepositoryVisibilityAtSigning = sourceRepositoryVisibilityAtSigning
         }
     }

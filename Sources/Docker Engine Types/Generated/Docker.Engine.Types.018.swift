@@ -41,7 +41,7 @@ extension Docker.Engine {
         @Named("GraphDriver")
         public var graphDriver: Docker.Engine.DriverData?
         @Named("RootFS")
-        public var rootFS: Docker.Engine.ImageInspect.RootFS?
+        public var rootFs: Docker.Engine.ImageInspect.RootFS?
         @Named("Metadata")
         public var metadata: Docker.Engine.ImageInspect.Metadata?
 
@@ -62,7 +62,7 @@ extension Docker.Engine {
             osVersion: String? = nil,
             size: Int64? = nil,
             graphDriver: Docker.Engine.DriverData? = nil,
-            rootFS: Docker.Engine.ImageInspect.RootFS? = nil,
+            rootFs: Docker.Engine.ImageInspect.RootFS? = nil,
             metadata: Docker.Engine.ImageInspect.Metadata? = nil
         ) {
             self.id = id
@@ -81,7 +81,7 @@ extension Docker.Engine {
             self.osVersion = osVersion
             self.size = size
             self.graphDriver = graphDriver
-            self.rootFS = rootFS
+            self.rootFs = rootFs
             self.metadata = metadata
         }
     }

@@ -14,7 +14,7 @@ extension Docker.Engine {
         @Named("Restarting")
         public var restarting: Bool?
         @Named("OOMKilled")
-        public var oOMKilled: Bool?
+        public var oomKilled: Bool?
         @Named("Dead")
         public var dead: Bool?
         @Named("Pid")
@@ -35,7 +35,7 @@ extension Docker.Engine {
             running: Bool? = nil,
             paused: Bool? = nil,
             restarting: Bool? = nil,
-            oOMKilled: Bool? = nil,
+            oomKilled: Bool? = nil,
             dead: Bool? = nil,
             pid: Int64? = nil,
             exitCode: Int64? = nil,
@@ -48,7 +48,7 @@ extension Docker.Engine {
             self.running = running
             self.paused = paused
             self.restarting = restarting
-            self.oOMKilled = oOMKilled
+            self.oomKilled = oomKilled
             self.dead = dead
             self.pid = pid
             self.exitCode = exitCode

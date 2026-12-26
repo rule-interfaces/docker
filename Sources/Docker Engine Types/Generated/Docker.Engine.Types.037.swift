@@ -19,11 +19,11 @@ extension Docker.Engine {
         @Named("Driver")
         public var driver: String?
         @Named("EnableIPv4")
-        public var enableIPv4: Bool?
+        public var enableIpv4: Bool?
         @Named("EnableIPv6")
-        public var enableIPv6: Bool?
+        public var enableIpv6: Bool?
         @Named("IPAM")
-        public var iPAM: Docker.Engine.IPAM?
+        public var ipam: Docker.Engine.IPAM?
         @Named("Internal")
         public var `internal`: Bool?
         @Named("Attachable")
@@ -47,9 +47,9 @@ extension Docker.Engine {
             created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             scope: String? = nil,
             driver: String? = nil,
-            enableIPv4: Bool? = nil,
-            enableIPv6: Bool? = nil,
-            iPAM: Docker.Engine.IPAM? = nil,
+            enableIpv4: Bool? = nil,
+            enableIpv6: Bool? = nil,
+            ipam: Docker.Engine.IPAM? = nil,
             internal: Bool? = nil,
             attachable: Bool? = nil,
             ingress: Bool? = nil,
@@ -64,9 +64,9 @@ extension Docker.Engine {
             self.created = created
             self.scope = scope
             self.driver = driver
-            self.enableIPv4 = enableIPv4
-            self.enableIPv6 = enableIPv6
-            self.iPAM = iPAM
+            self.enableIpv4 = enableIpv4
+            self.enableIpv6 = enableIpv6
+            self.ipam = ipam
             self.`internal` = `internal`
             self.attachable = attachable
             self.ingress = ingress

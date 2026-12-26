@@ -52,11 +52,11 @@ extension DockerEngineContracts.API.Networks.Create.Request {
         @Named("ConfigFrom")
         public var configFrom: Docker.Engine.ConfigReference?
         @Named("IPAM")
-        public var iPAM: Docker.Engine.IPAM?
+        public var ipam: Docker.Engine.IPAM?
         @Named("EnableIPv4")
-        public var enableIPv4: Bool?
+        public var enableIpv4: Bool?
         @Named("EnableIPv6")
-        public var enableIPv6: Bool?
+        public var enableIpv6: Bool?
         @Named("Options")
         public var options: [String: String]?
         @Named("Labels")
@@ -71,9 +71,9 @@ extension DockerEngineContracts.API.Networks.Create.Request {
             ingress: Bool? = nil,
             configOnly: Bool? = nil,
             configFrom: Docker.Engine.ConfigReference? = nil,
-            iPAM: Docker.Engine.IPAM? = nil,
-            enableIPv4: Bool? = nil,
-            enableIPv6: Bool? = nil,
+            ipam: Docker.Engine.IPAM? = nil,
+            enableIpv4: Bool? = nil,
+            enableIpv6: Bool? = nil,
             options: [String: String]? = nil,
             labels: [String: String]? = nil
         ) {
@@ -85,9 +85,9 @@ extension DockerEngineContracts.API.Networks.Create.Request {
             self.ingress = ingress
             self.configOnly = configOnly
             self.configFrom = configFrom
-            self.iPAM = iPAM
-            self.enableIPv4 = enableIPv4
-            self.enableIPv6 = enableIPv6
+            self.ipam = ipam
+            self.enableIpv4 = enableIpv4
+            self.enableIpv6 = enableIpv6
             self.options = options
             self.labels = labels
         }

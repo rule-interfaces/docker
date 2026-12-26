@@ -6,7 +6,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct EndpointSettings: Hashable, Sendable, JSON.Coded {
         @Named("IPAMConfig")
-        public var iPAMConfig: Docker.Engine.EndpointIPAMConfig?
+        public var ipamConfig: Docker.Engine.EndpointIPAMConfig?
         @Named("Links")
         public var links: [String]?
         @Named("MacAddress")
@@ -18,56 +18,56 @@ extension Docker.Engine {
         @Named("GwPriority")
         public var gwPriority: Int64?
         @Named("NetworkID")
-        public var networkID: String?
+        public var networkId: String?
         @Named("EndpointID")
-        public var endpointID: String?
+        public var endpointId: String?
         @Named("Gateway")
         public var gateway: String?
         @Named("IPAddress")
-        public var iPAddress: String?
+        public var ipAddress: String?
         @Named("IPPrefixLen")
-        public var iPPrefixLen: Int64?
+        public var ipPrefixLen: Int64?
         @Named("IPv6Gateway")
-        public var iPv6Gateway: String?
+        public var ipv6Gateway: String?
         @Named("GlobalIPv6Address")
-        public var globalIPv6Address: String?
+        public var globalIpv6Address: String?
         @Named("GlobalIPv6PrefixLen")
-        public var globalIPv6PrefixLen: Int64?
+        public var globalIpv6PrefixLen: Int64?
         @Named("DNSNames")
-        public var dNSNames: [String]?
+        public var dnsNames: [String]?
 
         public init(
-            iPAMConfig: Docker.Engine.EndpointIPAMConfig? = nil,
+            ipamConfig: Docker.Engine.EndpointIPAMConfig? = nil,
             links: [String]? = nil,
             macAddress: String? = nil,
             aliases: [String]? = nil,
             driverOpts: [String: String]? = nil,
             gwPriority: Int64? = nil,
-            networkID: String? = nil,
-            endpointID: String? = nil,
+            networkId: String? = nil,
+            endpointId: String? = nil,
             gateway: String? = nil,
-            iPAddress: String? = nil,
-            iPPrefixLen: Int64? = nil,
-            iPv6Gateway: String? = nil,
-            globalIPv6Address: String? = nil,
-            globalIPv6PrefixLen: Int64? = nil,
-            dNSNames: [String]? = nil
+            ipAddress: String? = nil,
+            ipPrefixLen: Int64? = nil,
+            ipv6Gateway: String? = nil,
+            globalIpv6Address: String? = nil,
+            globalIpv6PrefixLen: Int64? = nil,
+            dnsNames: [String]? = nil
         ) {
-            self.iPAMConfig = iPAMConfig
+            self.ipamConfig = ipamConfig
             self.links = links
             self.macAddress = macAddress
             self.aliases = aliases
             self.driverOpts = driverOpts
             self.gwPriority = gwPriority
-            self.networkID = networkID
-            self.endpointID = endpointID
+            self.networkId = networkId
+            self.endpointId = endpointId
             self.gateway = gateway
-            self.iPAddress = iPAddress
-            self.iPPrefixLen = iPPrefixLen
-            self.iPv6Gateway = iPv6Gateway
-            self.globalIPv6Address = globalIPv6Address
-            self.globalIPv6PrefixLen = globalIPv6PrefixLen
-            self.dNSNames = dNSNames
+            self.ipAddress = ipAddress
+            self.ipPrefixLen = ipPrefixLen
+            self.ipv6Gateway = ipv6Gateway
+            self.globalIpv6Address = globalIpv6Address
+            self.globalIpv6PrefixLen = globalIpv6PrefixLen
+            self.dnsNames = dnsNames
         }
     }
 }

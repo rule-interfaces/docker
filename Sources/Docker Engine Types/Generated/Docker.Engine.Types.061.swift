@@ -6,10 +6,10 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Storage: Hashable, Sendable, JSON.Coded {
         @Named("RootFS")
-        public var rootFS: Docker.Engine.RootFSStorage?
+        public var rootFs: Docker.Engine.RootFSStorage?
 
-        public init(rootFS: Docker.Engine.RootFSStorage? = nil) {
-            self.rootFS = rootFS
+        public init(rootFs: Docker.Engine.RootFSStorage? = nil) {
+            self.rootFs = rootFs
         }
     }
 }

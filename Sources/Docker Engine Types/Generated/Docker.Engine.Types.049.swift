@@ -9,7 +9,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Service: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Version")
         public var version: Docker.Engine.ObjectVersion?
         @Named("CreatedAt")
@@ -28,7 +28,7 @@ extension Docker.Engine {
         public var jobStatus: Docker.Engine.Service.JobStatus?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -38,7 +38,7 @@ extension Docker.Engine {
             serviceStatus: Docker.Engine.Service.ServiceStatus? = nil,
             jobStatus: Docker.Engine.Service.JobStatus? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.version = version
             self.createdAt = createdAt
             self.updatedAt = updatedAt
@@ -55,12 +55,12 @@ extension Docker.Engine.Service.Endpoint {
     @Coded(keys: .snake, nulls: .omitted)
     public struct VirtualIPs: Hashable, Sendable, JSON.Coded {
         @Named("NetworkID")
-        public var networkID: String?
+        public var networkId: String?
         @Named("Addr")
         public var addr: String?
 
-        public init(networkID: String? = nil, addr: String? = nil) {
-            self.networkID = networkID
+        public init(networkId: String? = nil, addr: String? = nil) {
+            self.networkId = networkId
             self.addr = addr
         }
     }
@@ -106,12 +106,12 @@ extension Docker.Engine.Service {
         @Named("Ports")
         public var ports: [Docker.Engine.EndpointPortConfig]?
         @Named("VirtualIPs")
-        public var virtualIPs: [Docker.Engine.Service.Endpoint.VirtualIPs]?
+        public var virtualIps: [Docker.Engine.Service.Endpoint.VirtualIPs]?
 
-        public init(spec: Docker.Engine.EndpointSpec? = nil, ports: [Docker.Engine.EndpointPortConfig]? = nil, virtualIPs: [Docker.Engine.Service.Endpoint.VirtualIPs]? = nil) {
+        public init(spec: Docker.Engine.EndpointSpec? = nil, ports: [Docker.Engine.EndpointPortConfig]? = nil, virtualIps: [Docker.Engine.Service.Endpoint.VirtualIPs]? = nil) {
             self.spec = spec
             self.ports = ports
-            self.virtualIPs = virtualIPs
+            self.virtualIps = virtualIps
         }
     }
 }

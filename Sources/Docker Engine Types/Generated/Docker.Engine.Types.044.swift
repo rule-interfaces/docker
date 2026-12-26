@@ -9,7 +9,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Swarm: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Version")
         public var version: Docker.Engine.ObjectVersion?
         @Named("CreatedAt")
@@ -19,7 +19,7 @@ extension Docker.Engine {
         @Named("Spec")
         public var spec: Docker.Engine.SwarmSpec?
         @Named("TLSInfo")
-        public var tLSInfo: Docker.Engine.TLSInfo?
+        public var tlsInfo: Docker.Engine.TLSInfo?
         @Named("RootRotationInProgress")
         public var rootRotationInProgress: Bool?
         @Named("DataPathPort")
@@ -32,24 +32,24 @@ extension Docker.Engine {
         public var joinTokens: Docker.Engine.JoinTokens?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             spec: Docker.Engine.SwarmSpec? = nil,
-            tLSInfo: Docker.Engine.TLSInfo? = nil,
+            tlsInfo: Docker.Engine.TLSInfo? = nil,
             rootRotationInProgress: Bool? = nil,
             dataPathPort: UInt32? = nil,
             defaultAddrPool: [String]? = nil,
             subnetSize: UInt32? = nil,
             joinTokens: Docker.Engine.JoinTokens? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.version = version
             self.createdAt = createdAt
             self.updatedAt = updatedAt
             self.spec = spec
-            self.tLSInfo = tLSInfo
+            self.tlsInfo = tlsInfo
             self.rootRotationInProgress = rootRotationInProgress
             self.dataPathPort = dataPathPort
             self.defaultAddrPool = defaultAddrPool

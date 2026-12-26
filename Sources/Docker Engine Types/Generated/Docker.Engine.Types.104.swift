@@ -6,14 +6,14 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ResourceObject: Hashable, Sendable, JSON.Coded {
         @Named("NanoCPUs")
-        public var nanoCPUs: Int64?
+        public var nanoCpus: Int64?
         @Named("MemoryBytes")
         public var memoryBytes: Int64?
         @Named("GenericResources")
         public var genericResources: [Docker.Engine.ResourceObject.GenericResources]?
 
-        public init(nanoCPUs: Int64? = nil, memoryBytes: Int64? = nil, genericResources: [Docker.Engine.ResourceObject.GenericResources]? = nil) {
-            self.nanoCPUs = nanoCPUs
+        public init(nanoCpus: Int64? = nil, memoryBytes: Int64? = nil, genericResources: [Docker.Engine.ResourceObject.GenericResources]? = nil) {
+            self.nanoCpus = nanoCpus
             self.memoryBytes = memoryBytes
             self.genericResources = genericResources
         }

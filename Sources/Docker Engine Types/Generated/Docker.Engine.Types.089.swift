@@ -8,11 +8,11 @@ extension Docker.Engine {
         @Named("Name")
         public var name: String?
         @Named("IP")
-        public var iP: String?
+        public var ip: String?
 
-        public init(name: String? = nil, iP: String? = nil) {
+        public init(name: String? = nil, ip: String? = nil) {
             self.name = name
-            self.iP = iP
+            self.ip = ip
         }
     }
 }

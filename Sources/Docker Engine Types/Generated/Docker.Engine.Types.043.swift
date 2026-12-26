@@ -16,7 +16,7 @@ extension Docker.Engine {
         @Named("Dispatcher")
         public var dispatcher: Docker.Engine.SwarmSpec.Dispatcher?
         @Named("CAConfig")
-        public var cAConfig: Docker.Engine.SwarmSpec.CAConfig?
+        public var caConfig: Docker.Engine.SwarmSpec.CAConfig?
         @Named("EncryptionConfig")
         public var encryptionConfig: Docker.Engine.SwarmSpec.EncryptionConfig?
         @Named("TaskDefaults")
@@ -28,7 +28,7 @@ extension Docker.Engine {
             orchestration: Docker.Engine.SwarmSpec.Orchestration? = nil,
             raft: Docker.Engine.SwarmSpec.Raft? = nil,
             dispatcher: Docker.Engine.SwarmSpec.Dispatcher? = nil,
-            cAConfig: Docker.Engine.SwarmSpec.CAConfig? = nil,
+            caConfig: Docker.Engine.SwarmSpec.CAConfig? = nil,
             encryptionConfig: Docker.Engine.SwarmSpec.EncryptionConfig? = nil,
             taskDefaults: Docker.Engine.SwarmSpec.TaskDefaults? = nil
         ) {
@@ -37,7 +37,7 @@ extension Docker.Engine {
             self.orchestration = orchestration
             self.raft = raft
             self.dispatcher = dispatcher
-            self.cAConfig = cAConfig
+            self.caConfig = caConfig
             self.encryptionConfig = encryptionConfig
             self.taskDefaults = taskDefaults
         }
@@ -61,24 +61,24 @@ extension Docker.Engine.SwarmSpec.CAConfig {
         @Absent(Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue.cfssl)
         public let `protocol`: Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue
         @Named("URL")
-        public var uRL: String?
+        public var url: String?
         @Named("Options")
         public var options: [String: String]?
         @Named("CACert")
-        public var cACert: String?
+        public var caCert: String?
 
-        public init(uRL: String? = nil, options: [String: String]? = nil, cACert: String? = nil) {
-            self.uRL = uRL
+        public init(url: String? = nil, options: [String: String]? = nil, caCert: String? = nil) {
+            self.url = url
             self.options = options
-            self.cACert = cACert
+            self.caCert = caCert
             self.`protocol` = .cfssl
         }
 
-        private init(protocol: Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue, uRL: String?, options: [String: String]?, cACert: String?) {
+        private init(protocol: Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue, url: String?, options: [String: String]?, caCert: String?) {
             self.`protocol` = `protocol`
-            self.uRL = uRL
+            self.url = url
             self.options = options
-            self.cACert = cACert
+            self.caCert = caCert
         }
     }
 }
@@ -152,25 +152,25 @@ extension Docker.Engine.SwarmSpec {
         @Named("NodeCertExpiry")
         public var nodeCertExpiry: Int64?
         @Named("ExternalCAs")
-        public var externalCAs: [Docker.Engine.SwarmSpec.CAConfig.ExternalCAs]?
+        public var externalCas: [Docker.Engine.SwarmSpec.CAConfig.ExternalCAs]?
         @Named("SigningCACert")
-        public var signingCACert: String?
+        public var signingCaCert: String?
         @Named("SigningCAKey")
-        public var signingCAKey: String?
+        public var signingCaKey: String?
         @Named("ForceRotate")
         public var forceRotate: UInt64?
 
         public init(
             nodeCertExpiry: Int64? = nil,
-            externalCAs: [Docker.Engine.SwarmSpec.CAConfig.ExternalCAs]? = nil,
-            signingCACert: String? = nil,
-            signingCAKey: String? = nil,
+            externalCas: [Docker.Engine.SwarmSpec.CAConfig.ExternalCAs]? = nil,
+            signingCaCert: String? = nil,
+            signingCaKey: String? = nil,
             forceRotate: UInt64? = nil
         ) {
             self.nodeCertExpiry = nodeCertExpiry
-            self.externalCAs = externalCAs
-            self.signingCACert = signingCACert
-            self.signingCAKey = signingCAKey
+            self.externalCas = externalCas
+            self.signingCaCert = signingCaCert
+            self.signingCaKey = signingCaKey
             self.forceRotate = forceRotate
         }
     }

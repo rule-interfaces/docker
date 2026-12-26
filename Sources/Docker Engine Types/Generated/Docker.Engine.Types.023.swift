@@ -6,7 +6,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SystemInfo: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Containers")
         public var containers: Int64?
         @Named("ContainersRunning")
@@ -34,19 +34,19 @@ extension Docker.Engine {
         @Named("CpuCfsQuota")
         public var cpuCfsQuota: Bool?
         @Named("CPUShares")
-        public var cPUShares: Bool?
+        public var cpuShares: Bool?
         @Named("CPUSet")
-        public var cPUSet: Bool?
+        public var cpuSet: Bool?
         @Named("PidsLimit")
         public var pidsLimit: Bool?
         @Named("OomKillDisable")
         public var oomKillDisable: Bool?
         @Named("IPv4Forwarding")
-        public var iPv4Forwarding: Bool?
+        public var ipv4Forwarding: Bool?
         @Named("Debug")
         public var debug: Bool?
         @Named("NFd")
-        public var nFd: Int64?
+        public var nfd: Int64?
         @Named("NGoroutines")
         public var nGoroutines: Int64?
         @Named("SystemTime")
@@ -64,13 +64,13 @@ extension Docker.Engine {
         @Named("OperatingSystem")
         public var operatingSystem: String?
         @Named("OSVersion")
-        public var oSVersion: String?
+        public var osVersion: String?
         @Named("OSType")
-        public var oSType: String?
+        public var osType: String?
         @Named("Architecture")
         public var architecture: String?
         @Named("NCPU")
-        public var nCPU: Int64?
+        public var ncpu: Int64?
         @Named("MemTotal")
         public var memTotal: Int64?
         @Named("IndexServerAddress")
@@ -122,16 +122,16 @@ extension Docker.Engine {
         @Named("DiscoveredDevices")
         public var discoveredDevices: [Docker.Engine.DeviceInfo]?
         @Named("NRI")
-        public var nRI: Docker.Engine.NRIInfo?
+        public var nri: Docker.Engine.NRIInfo?
         @Named("Warnings")
         public var warnings: [String]?
         @Named("CDISpecDirs")
-        public var cDISpecDirs: [String]?
+        public var cdiSpecDirs: [String]?
         @Named("Containerd")
         public var containerd: Docker.Engine.ContainerdInfo?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             containers: Int64? = nil,
             containersRunning: Int64? = nil,
             containersPaused: Int64? = nil,
@@ -145,13 +145,13 @@ extension Docker.Engine {
             swapLimit: Bool? = nil,
             cpuCfsPeriod: Bool? = nil,
             cpuCfsQuota: Bool? = nil,
-            cPUShares: Bool? = nil,
-            cPUSet: Bool? = nil,
+            cpuShares: Bool? = nil,
+            cpuSet: Bool? = nil,
             pidsLimit: Bool? = nil,
             oomKillDisable: Bool? = nil,
-            iPv4Forwarding: Bool? = nil,
+            ipv4Forwarding: Bool? = nil,
             debug: Bool? = nil,
-            nFd: Int64? = nil,
+            nfd: Int64? = nil,
             nGoroutines: Int64? = nil,
             systemTime: String? = nil,
             loggingDriver: String? = nil,
@@ -160,10 +160,10 @@ extension Docker.Engine {
             nEventsListener: Int64? = nil,
             kernelVersion: String? = nil,
             operatingSystem: String? = nil,
-            oSVersion: String? = nil,
-            oSType: String? = nil,
+            osVersion: String? = nil,
+            osType: String? = nil,
             architecture: String? = nil,
-            nCPU: Int64? = nil,
+            ncpu: Int64? = nil,
             memTotal: Int64? = nil,
             indexServerAddress: String? = nil,
             registryConfig: Docker.Engine.RegistryServiceConfig? = nil,
@@ -189,12 +189,12 @@ extension Docker.Engine {
             defaultAddressPools: [Docker.Engine.SystemInfo.DefaultAddressPools]? = nil,
             firewallBackend: Docker.Engine.FirewallInfo? = nil,
             discoveredDevices: [Docker.Engine.DeviceInfo]? = nil,
-            nRI: Docker.Engine.NRIInfo? = nil,
+            nri: Docker.Engine.NRIInfo? = nil,
             warnings: [String]? = nil,
-            cDISpecDirs: [String]? = nil,
+            cdiSpecDirs: [String]? = nil,
             containerd: Docker.Engine.ContainerdInfo? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.containers = containers
             self.containersRunning = containersRunning
             self.containersPaused = containersPaused
@@ -208,13 +208,13 @@ extension Docker.Engine {
             self.swapLimit = swapLimit
             self.cpuCfsPeriod = cpuCfsPeriod
             self.cpuCfsQuota = cpuCfsQuota
-            self.cPUShares = cPUShares
-            self.cPUSet = cPUSet
+            self.cpuShares = cpuShares
+            self.cpuSet = cpuSet
             self.pidsLimit = pidsLimit
             self.oomKillDisable = oomKillDisable
-            self.iPv4Forwarding = iPv4Forwarding
+            self.ipv4Forwarding = ipv4Forwarding
             self.debug = debug
-            self.nFd = nFd
+            self.nfd = nfd
             self.nGoroutines = nGoroutines
             self.systemTime = systemTime
             self.loggingDriver = loggingDriver
@@ -223,10 +223,10 @@ extension Docker.Engine {
             self.nEventsListener = nEventsListener
             self.kernelVersion = kernelVersion
             self.operatingSystem = operatingSystem
-            self.oSVersion = oSVersion
-            self.oSType = oSType
+            self.osVersion = osVersion
+            self.osType = osType
             self.architecture = architecture
-            self.nCPU = nCPU
+            self.ncpu = ncpu
             self.memTotal = memTotal
             self.indexServerAddress = indexServerAddress
             self.registryConfig = registryConfig
@@ -252,9 +252,9 @@ extension Docker.Engine {
             self.defaultAddressPools = defaultAddressPools
             self.firewallBackend = firewallBackend
             self.discoveredDevices = discoveredDevices
-            self.nRI = nRI
+            self.nri = nri
             self.warnings = warnings
-            self.cDISpecDirs = cDISpecDirs
+            self.cdiSpecDirs = cdiSpecDirs
             self.containerd = containerd
         }
     }

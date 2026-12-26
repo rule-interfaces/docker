@@ -6,7 +6,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ImageManifestSummary: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String
+        public var id: String
         @Named("Descriptor")
         public var descriptor: Docker.Engine.OCIDescriptor
         @Named("Available")
@@ -21,7 +21,7 @@ extension Docker.Engine {
         public var attestationData: Docker.Engine.ImageManifestSummary.AttestationData?
 
         public init(
-            iD: String,
+            id: String,
             descriptor: Docker.Engine.OCIDescriptor,
             available: Bool,
             size: Docker.Engine.ImageManifestSummary.Size,
@@ -29,7 +29,7 @@ extension Docker.Engine {
             imageData: Docker.Engine.ImageManifestSummary.ImageData? = nil,
             attestationData: Docker.Engine.ImageManifestSummary.AttestationData? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.descriptor = descriptor
             self.available = available
             self.size = size

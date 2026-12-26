@@ -6,14 +6,14 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct RegistryServiceConfig: Hashable, Sendable, JSON.Coded {
         @Named("InsecureRegistryCIDRs")
-        public var insecureRegistryCIDRs: [String]?
+        public var insecureRegistryCidrs: [String]?
         @Named("IndexConfigs")
         public var indexConfigs: [String: Docker.Engine.IndexInfo]?
         @Named("Mirrors")
         public var mirrors: [String]?
 
-        public init(insecureRegistryCIDRs: [String]? = nil, indexConfigs: [String: Docker.Engine.IndexInfo]? = nil, mirrors: [String]? = nil) {
-            self.insecureRegistryCIDRs = insecureRegistryCIDRs
+        public init(insecureRegistryCidrs: [String]? = nil, indexConfigs: [String: Docker.Engine.IndexInfo]? = nil, mirrors: [String]? = nil) {
+            self.insecureRegistryCidrs = insecureRegistryCidrs
             self.indexConfigs = indexConfigs
             self.mirrors = mirrors
         }

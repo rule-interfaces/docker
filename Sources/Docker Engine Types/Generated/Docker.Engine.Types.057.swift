@@ -10,14 +10,14 @@ extension Docker.Engine {
         @Named("Type")
         public var type: Docker.Engine.PortSummary.TypeValue
         @Named("IP")
-        public var iP: String?
+        public var ip: String?
         @Named("PublicPort")
         public var publicPort: Int64?
 
-        public init(privatePort: Int64, type: Docker.Engine.PortSummary.TypeValue, iP: String? = nil, publicPort: Int64? = nil) {
+        public init(privatePort: Int64, type: Docker.Engine.PortSummary.TypeValue, ip: String? = nil, publicPort: Int64? = nil) {
             self.privatePort = privatePort
             self.type = type
-            self.iP = iP
+            self.ip = ip
             self.publicPort = publicPort
         }
     }

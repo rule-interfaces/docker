@@ -89,12 +89,12 @@ extension DockerEngineContracts.API.Containers.Archive.Request {
         @Named("noOverwriteDirNonDir")
         public var noOverwriteDirNonDir: String?
         @Named("copyUIDGID")
-        public var copyUIDGID: String?
+        public var copyUidGid: String?
 
-        public init(path: String, noOverwriteDirNonDir: String? = nil, copyUIDGID: String? = nil) {
+        public init(path: String, noOverwriteDirNonDir: String? = nil, copyUidGid: String? = nil) {
             self.path = path
             self.noOverwriteDirNonDir = noOverwriteDirNonDir
-            self.copyUIDGID = copyUIDGID
+            self.copyUidGid = copyUidGid
         }
     }
 }

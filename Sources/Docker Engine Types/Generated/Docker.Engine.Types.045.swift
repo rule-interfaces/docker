@@ -188,16 +188,16 @@ extension Docker.Engine.TaskSpec.ContainerSpec.Secrets {
         @Named("Name")
         public var name: String?
         @Named("UID")
-        public var uID: String?
+        public var uid: String?
         @Named("GID")
-        public var gID: String?
+        public var gid: String?
         @Named("Mode")
         public var mode: UInt32?
 
-        public init(name: String? = nil, uID: String? = nil, gID: String? = nil, mode: UInt32? = nil) {
+        public init(name: String? = nil, uid: String? = nil, gid: String? = nil, mode: UInt32? = nil) {
             self.name = name
-            self.uID = uID
-            self.gID = gID
+            self.uid = uid
+            self.gid = gid
             self.mode = mode
         }
     }
@@ -209,16 +209,16 @@ extension Docker.Engine.TaskSpec.ContainerSpec.Configs {
         @Named("Name")
         public var name: String?
         @Named("UID")
-        public var uID: String?
+        public var uid: String?
         @Named("GID")
-        public var gID: String?
+        public var gid: String?
         @Named("Mode")
         public var mode: UInt32?
 
-        public init(name: String? = nil, uID: String? = nil, gID: String? = nil, mode: UInt32? = nil) {
+        public init(name: String? = nil, uid: String? = nil, gid: String? = nil, mode: UInt32? = nil) {
             self.name = name
-            self.uID = uID
-            self.gID = gID
+            self.uid = uid
+            self.gid = gid
             self.mode = mode
         }
     }
@@ -253,7 +253,7 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
         @Named("CredentialSpec")
         public var credentialSpec: Docker.Engine.TaskSpec.ContainerSpec.Privileges.CredentialSpec?
         @Named("SELinuxContext")
-        public var sELinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext?
+        public var selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext?
         @Named("Seccomp")
         public var seccomp: Docker.Engine.TaskSpec.ContainerSpec.Privileges.Seccomp?
         @Named("AppArmor")
@@ -263,13 +263,13 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
 
         public init(
             credentialSpec: Docker.Engine.TaskSpec.ContainerSpec.Privileges.CredentialSpec? = nil,
-            sELinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext? = nil,
+            selinuxContext: Docker.Engine.TaskSpec.ContainerSpec.Privileges.SELinuxContext? = nil,
             seccomp: Docker.Engine.TaskSpec.ContainerSpec.Privileges.Seccomp? = nil,
             appArmor: Docker.Engine.TaskSpec.ContainerSpec.Privileges.AppArmor? = nil,
             noNewPrivileges: Bool? = nil
         ) {
             self.credentialSpec = credentialSpec
-            self.sELinuxContext = sELinuxContext
+            self.selinuxContext = selinuxContext
             self.seccomp = seccomp
             self.appArmor = appArmor
             self.noNewPrivileges = noNewPrivileges
@@ -301,13 +301,13 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
         @Named("File")
         public var file: Docker.Engine.TaskSpec.ContainerSpec.Secrets.File?
         @Named("SecretID")
-        public var secretID: String?
+        public var secretId: String?
         @Named("SecretName")
         public var secretName: String?
 
-        public init(file: Docker.Engine.TaskSpec.ContainerSpec.Secrets.File? = nil, secretID: String? = nil, secretName: String? = nil) {
+        public init(file: Docker.Engine.TaskSpec.ContainerSpec.Secrets.File? = nil, secretId: String? = nil, secretName: String? = nil) {
             self.file = file
-            self.secretID = secretID
+            self.secretId = secretId
             self.secretName = secretName
         }
     }
@@ -321,14 +321,14 @@ extension Docker.Engine.TaskSpec.ContainerSpec {
         @Named("Runtime")
         public var runtime: JSON?
         @Named("ConfigID")
-        public var configID: String?
+        public var configId: String?
         @Named("ConfigName")
         public var configName: String?
 
-        public init(file: Docker.Engine.TaskSpec.ContainerSpec.Configs.File? = nil, runtime: JSON? = nil, configID: String? = nil, configName: String? = nil) {
+        public init(file: Docker.Engine.TaskSpec.ContainerSpec.Configs.File? = nil, runtime: JSON? = nil, configId: String? = nil, configName: String? = nil) {
             self.file = file
             self.runtime = runtime
-            self.configID = configID
+            self.configId = configId
             self.configName = configName
         }
     }
@@ -462,7 +462,7 @@ extension Docker.Engine.TaskSpec {
         @Named("Privileges")
         public var privileges: Docker.Engine.TaskSpec.ContainerSpec.Privileges?
         @Named("TTY")
-        public var tTY: Bool?
+        public var tty: Bool?
         @Named("OpenStdin")
         public var openStdin: Bool?
         @Named("ReadOnly")
@@ -478,7 +478,7 @@ extension Docker.Engine.TaskSpec {
         @Named("Hosts")
         public var hosts: [String]?
         @Named("DNSConfig")
-        public var dNSConfig: Docker.Engine.TaskSpec.ContainerSpec.DNSConfig?
+        public var dnsConfig: Docker.Engine.TaskSpec.ContainerSpec.DNSConfig?
         @Named("Secrets")
         public var secrets: [Docker.Engine.TaskSpec.ContainerSpec.Secrets]?
         @Named("OomScoreAdj")
@@ -509,7 +509,7 @@ extension Docker.Engine.TaskSpec {
             user: String? = nil,
             groups: [String]? = nil,
             privileges: Docker.Engine.TaskSpec.ContainerSpec.Privileges? = nil,
-            tTY: Bool? = nil,
+            tty: Bool? = nil,
             openStdin: Bool? = nil,
             readOnly: Bool? = nil,
             mounts: [Docker.Engine.Mount]? = nil,
@@ -517,7 +517,7 @@ extension Docker.Engine.TaskSpec {
             stopGracePeriod: Int64? = nil,
             healthcheck: Docker.Engine.HealthConfig? = nil,
             hosts: [String]? = nil,
-            dNSConfig: Docker.Engine.TaskSpec.ContainerSpec.DNSConfig? = nil,
+            dnsConfig: Docker.Engine.TaskSpec.ContainerSpec.DNSConfig? = nil,
             secrets: [Docker.Engine.TaskSpec.ContainerSpec.Secrets]? = nil,
             oomScoreAdj: Int64? = nil,
             configs: [Docker.Engine.TaskSpec.ContainerSpec.Configs]? = nil,
@@ -538,7 +538,7 @@ extension Docker.Engine.TaskSpec {
             self.user = user
             self.groups = groups
             self.privileges = privileges
-            self.tTY = tTY
+            self.tty = tty
             self.openStdin = openStdin
             self.readOnly = readOnly
             self.mounts = mounts
@@ -546,7 +546,7 @@ extension Docker.Engine.TaskSpec {
             self.stopGracePeriod = stopGracePeriod
             self.healthcheck = healthcheck
             self.hosts = hosts
-            self.dNSConfig = dNSConfig
+            self.dnsConfig = dnsConfig
             self.secrets = secrets
             self.oomScoreAdj = oomScoreAdj
             self.configs = configs
@@ -564,10 +564,10 @@ extension Docker.Engine.TaskSpec {
     @Coded(keys: .snake, nulls: .omitted)
     public struct NetworkAttachmentSpec: Hashable, Sendable, JSON.Coded {
         @Named("ContainerID")
-        public var containerID: String?
+        public var containerId: String?
 
-        public init(containerID: String? = nil) {
-            self.containerID = containerID
+        public init(containerId: String? = nil) {
+            self.containerId = containerId
         }
     }
 }

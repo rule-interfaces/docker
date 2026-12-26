@@ -9,7 +9,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Task: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Version")
         public var version: Docker.Engine.ObjectVersion?
         @Named("CreatedAt")
@@ -23,11 +23,11 @@ extension Docker.Engine {
         @Named("Spec")
         public var spec: Docker.Engine.TaskSpec?
         @Named("ServiceID")
-        public var serviceID: String?
+        public var serviceId: String?
         @Named("Slot")
         public var slot: Int64?
         @Named("NodeID")
-        public var nodeID: String?
+        public var nodeId: String?
         @Named("AssignedGenericResources")
         public var assignedGenericResources: [Docker.Engine.Task.AssignedGenericResources]?
         @Named("Status")
@@ -40,32 +40,32 @@ extension Docker.Engine {
         public var networksAttachments: [Docker.Engine.NetworkAttachment]?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             name: String? = nil,
             labels: [String: String]? = nil,
             spec: Docker.Engine.TaskSpec? = nil,
-            serviceID: String? = nil,
+            serviceId: String? = nil,
             slot: Int64? = nil,
-            nodeID: String? = nil,
+            nodeId: String? = nil,
             assignedGenericResources: [Docker.Engine.Task.AssignedGenericResources]? = nil,
             status: Docker.Engine.TaskStatus? = nil,
             desiredState: Docker.Engine.Task.DesiredState? = nil,
             jobIteration: Docker.Engine.ObjectVersion? = nil,
             networksAttachments: [Docker.Engine.NetworkAttachment]? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.version = version
             self.createdAt = createdAt
             self.updatedAt = updatedAt
             self.name = name
             self.labels = labels
             self.spec = spec
-            self.serviceID = serviceID
+            self.serviceId = serviceId
             self.slot = slot
-            self.nodeID = nodeID
+            self.nodeId = nodeId
             self.assignedGenericResources = assignedGenericResources
             self.status = status
             self.desiredState = desiredState

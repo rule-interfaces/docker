@@ -70,7 +70,7 @@ extension DockerEngineContracts.API.Swarm.Update.Request {
         @Named("Dispatcher")
         public var dispatcher: DockerEngineContracts.API.Swarm.Update.Request.Create.Dispatcher?
         @Named("CAConfig")
-        public var cAConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig?
+        public var caConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig?
         @Named("EncryptionConfig")
         public var encryptionConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.EncryptionConfig?
         @Named("TaskDefaults")
@@ -82,7 +82,7 @@ extension DockerEngineContracts.API.Swarm.Update.Request {
             orchestration: DockerEngineContracts.API.Swarm.Update.Request.Create.Orchestration? = nil,
             raft: DockerEngineContracts.API.Swarm.Update.Request.Create.Raft? = nil,
             dispatcher: DockerEngineContracts.API.Swarm.Update.Request.Create.Dispatcher? = nil,
-            cAConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig? = nil,
+            caConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig? = nil,
             encryptionConfig: DockerEngineContracts.API.Swarm.Update.Request.Create.EncryptionConfig? = nil,
             taskDefaults: DockerEngineContracts.API.Swarm.Update.Request.Create.TaskDefaults? = nil
         ) {
@@ -91,7 +91,7 @@ extension DockerEngineContracts.API.Swarm.Update.Request {
             self.orchestration = orchestration
             self.raft = raft
             self.dispatcher = dispatcher
-            self.cAConfig = cAConfig
+            self.caConfig = caConfig
             self.encryptionConfig = encryptionConfig
             self.taskDefaults = taskDefaults
         }
@@ -115,24 +115,24 @@ extension DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig {
         @Absent(DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue.cfssl)
         public let `protocol`: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue
         @Named("URL")
-        public var uRL: String?
+        public var url: String?
         @Named("Options")
         public var options: [String: String]?
         @Named("CACert")
-        public var cACert: String?
+        public var caCert: String?
 
-        public init(uRL: String? = nil, options: [String: String]? = nil, cACert: String? = nil) {
-            self.uRL = uRL
+        public init(url: String? = nil, options: [String: String]? = nil, caCert: String? = nil) {
+            self.url = url
             self.options = options
-            self.cACert = cACert
+            self.caCert = caCert
             self.`protocol` = .cfssl
         }
 
-        private init(protocol: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue, uRL: String?, options: [String: String]?, cACert: String?) {
+        private init(protocol: DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue, url: String?, options: [String: String]?, caCert: String?) {
             self.`protocol` = `protocol`
-            self.uRL = uRL
+            self.url = url
             self.options = options
-            self.cACert = cACert
+            self.caCert = caCert
         }
     }
 }
@@ -206,25 +206,25 @@ extension DockerEngineContracts.API.Swarm.Update.Request.Create {
         @Named("NodeCertExpiry")
         public var nodeCertExpiry: Int64?
         @Named("ExternalCAs")
-        public var externalCAs: [DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs]?
+        public var externalCas: [DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs]?
         @Named("SigningCACert")
-        public var signingCACert: String?
+        public var signingCaCert: String?
         @Named("SigningCAKey")
-        public var signingCAKey: String?
+        public var signingCaKey: String?
         @Named("ForceRotate")
         public var forceRotate: UInt64?
 
         public init(
             nodeCertExpiry: Int64? = nil,
-            externalCAs: [DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs]? = nil,
-            signingCACert: String? = nil,
-            signingCAKey: String? = nil,
+            externalCas: [DockerEngineContracts.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs]? = nil,
+            signingCaCert: String? = nil,
+            signingCaKey: String? = nil,
             forceRotate: UInt64? = nil
         ) {
             self.nodeCertExpiry = nodeCertExpiry
-            self.externalCAs = externalCAs
-            self.signingCACert = signingCACert
-            self.signingCAKey = signingCAKey
+            self.externalCas = externalCas
+            self.signingCaCert = signingCaCert
+            self.signingCaKey = signingCaKey
             self.forceRotate = forceRotate
         }
     }

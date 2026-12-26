@@ -6,10 +6,10 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct NetworkStatus: Hashable, Sendable, JSON.Coded {
         @Named("IPAM")
-        public var iPAM: Docker.Engine.IPAMStatus?
+        public var ipam: Docker.Engine.IPAMStatus?
 
-        public init(iPAM: Docker.Engine.IPAMStatus? = nil) {
-            self.iPAM = iPAM
+        public init(ipam: Docker.Engine.IPAMStatus? = nil) {
+            self.ipam = ipam
         }
     }
 }

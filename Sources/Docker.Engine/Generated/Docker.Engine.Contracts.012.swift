@@ -298,9 +298,9 @@ extension DockerEngineContracts.API.Containers.Request {
         @Named("CpuPercent")
         public var cpuPercent: Int64?
         @Named("IOMaximumIOps")
-        public var iOMaximumIOps: Int64?
+        public var ioMaximumIops: Int64?
         @Named("IOMaximumBandwidth")
-        public var iOMaximumBandwidth: Int64?
+        public var ioMaximumBandwidth: Int64?
         @Named("RestartPolicy")
         public var restartPolicy: Docker.Engine.RestartPolicy?
 
@@ -333,8 +333,8 @@ extension DockerEngineContracts.API.Containers.Request {
             ulimits: [DockerEngineContracts.API.Containers.Request.Update.Ulimits]? = nil,
             cpuCount: Int64? = nil,
             cpuPercent: Int64? = nil,
-            iOMaximumIOps: Int64? = nil,
-            iOMaximumBandwidth: Int64? = nil,
+            ioMaximumIops: Int64? = nil,
+            ioMaximumBandwidth: Int64? = nil,
             restartPolicy: Docker.Engine.RestartPolicy? = nil
         ) {
             self.cpuShares = cpuShares
@@ -365,8 +365,8 @@ extension DockerEngineContracts.API.Containers.Request {
             self.ulimits = ulimits
             self.cpuCount = cpuCount
             self.cpuPercent = cpuPercent
-            self.iOMaximumIOps = iOMaximumIOps
-            self.iOMaximumBandwidth = iOMaximumBandwidth
+            self.ioMaximumIops = ioMaximumIops
+            self.ioMaximumBandwidth = ioMaximumBandwidth
             self.restartPolicy = restartPolicy
         }
     }

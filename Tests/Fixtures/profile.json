@@ -4,6 +4,11 @@
     "/paths/~1swarm~1unlockkey/get/responses/200/schema/example/UnlockKey",
     "/paths/~1swarm~1unlock/post/parameters/0/schema/example/UnlockKey"
   ],
+  "properties": {
+    "copyUIDGID": "copyUidGid",
+    "IOMaximumIOps": "ioMaximumIops",
+    "SELinuxContext": "selinuxContext"
+  },
   "corrections": {
     "definitions": {
       "ContainerStatsResponse": {

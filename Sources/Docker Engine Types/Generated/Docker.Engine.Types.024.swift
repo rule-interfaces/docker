@@ -14,7 +14,7 @@ extension Docker.Engine {
         @Named("ApiVersion")
         public var apiVersion: String?
         @Named("MinAPIVersion")
-        public var minAPIVersion: String?
+        public var minApiVersion: String?
         @Named("GitCommit")
         public var gitCommit: String?
         @Named("GoVersion")
@@ -35,7 +35,7 @@ extension Docker.Engine {
             components: [Docker.Engine.SystemVersion.Components]? = nil,
             version: String? = nil,
             apiVersion: String? = nil,
-            minAPIVersion: String? = nil,
+            minApiVersion: String? = nil,
             gitCommit: String? = nil,
             goVersion: String? = nil,
             os: String? = nil,
@@ -48,7 +48,7 @@ extension Docker.Engine {
             self.components = components
             self.version = version
             self.apiVersion = apiVersion
-            self.minAPIVersion = minAPIVersion
+            self.minApiVersion = minApiVersion
             self.gitCommit = gitCommit
             self.goVersion = goVersion
             self.os = os

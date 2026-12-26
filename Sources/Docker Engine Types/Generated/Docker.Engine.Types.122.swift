@@ -6,12 +6,12 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct PeerNode: Hashable, Sendable, JSON.Coded {
         @Named("NodeID")
-        public var nodeID: String?
+        public var nodeId: String?
         @Named("Addr")
         public var addr: String?
 
-        public init(nodeID: String? = nil, addr: String? = nil) {
-            self.nodeID = nodeID
+        public init(nodeId: String? = nil, addr: String? = nil) {
+            self.nodeId = nodeId
             self.addr = addr
         }
     }

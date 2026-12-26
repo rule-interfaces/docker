@@ -18,7 +18,7 @@ extension Docker.Engine {
         @Named("Mode")
         public var mode: String?
         @Named("RW")
-        public var rW: Bool?
+        public var rw: Bool?
         @Named("Propagation")
         public var propagation: String?
 
@@ -29,7 +29,7 @@ extension Docker.Engine {
             destination: String? = nil,
             driver: String? = nil,
             mode: String? = nil,
-            rW: Bool? = nil,
+            rw: Bool? = nil,
             propagation: String? = nil
         ) {
             self.type = type
@@ -38,7 +38,7 @@ extension Docker.Engine {
             self.destination = destination
             self.driver = driver
             self.mode = mode
-            self.rW = rW
+            self.rw = rw
             self.propagation = propagation
         }
     }

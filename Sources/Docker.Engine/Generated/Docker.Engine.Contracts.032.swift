@@ -41,7 +41,7 @@ extension DockerEngineContracts.API.Exec.Json.Reply {
         @Named("DetachKeys")
         public var detachKeys: String?
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Running")
         public var running: Bool?
         @Named("ExitCode")
@@ -55,33 +55,33 @@ extension DockerEngineContracts.API.Exec.Json.Reply {
         @Named("OpenStdout")
         public var openStdout: Bool?
         @Named("ContainerID")
-        public var containerID: String?
+        public var containerId: String?
         @Named("Pid")
         public var pid: Int64?
 
         public init(
             canRemove: Bool? = nil,
             detachKeys: String? = nil,
-            iD: String? = nil,
+            id: String? = nil,
             running: Bool? = nil,
             exitCode: Int64? = nil,
             processConfig: Docker.Engine.ProcessConfig? = nil,
             openStdin: Bool? = nil,
             openStderr: Bool? = nil,
             openStdout: Bool? = nil,
-            containerID: String? = nil,
+            containerId: String? = nil,
             pid: Int64? = nil
         ) {
             self.canRemove = canRemove
             self.detachKeys = detachKeys
-            self.iD = iD
+            self.id = id
             self.running = running
             self.exitCode = exitCode
             self.processConfig = processConfig
             self.openStdin = openStdin
             self.openStderr = openStderr
             self.openStdout = openStdout
-            self.containerID = containerID
+            self.containerId = containerId
             self.pid = pid
         }
     }

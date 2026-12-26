@@ -11,13 +11,13 @@ extension Docker.Engine {
         @Named("Type")
         public var type: Docker.Engine.SignatureTimestamp.TypeValue?
         @Named("URI")
-        public var uRI: String?
+        public var uri: String?
         @Named("Timestamp")
         public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(type: Docker.Engine.SignatureTimestamp.TypeValue? = nil, uRI: String? = nil, timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+        public init(type: Docker.Engine.SignatureTimestamp.TypeValue? = nil, uri: String? = nil, timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
             self.type = type
-            self.uRI = uRI
+            self.uri = uri
             self.timestamp = timestamp
         }
     }

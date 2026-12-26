@@ -62,13 +62,13 @@ extension Docker.Engine {
         @Named("CpuPercent")
         public var cpuPercent: Int64?
         @Named("IOMaximumIOps")
-        public var iOMaximumIOps: Int64?
+        public var ioMaximumIops: Int64?
         @Named("IOMaximumBandwidth")
-        public var iOMaximumBandwidth: Int64?
+        public var ioMaximumBandwidth: Int64?
         @Named("Binds")
         public var binds: [String]?
         @Named("ContainerIDFile")
-        public var containerIDFile: String?
+        public var containerIdFile: String?
         @Named("LogConfig")
         public var logConfig: Docker.Engine.HostConfig.LogConfig?
         @Named("NetworkMode")
@@ -128,7 +128,7 @@ extension Docker.Engine {
         @Named("Tmpfs")
         public var tmpfs: [String: String]?
         @Named("UTSMode")
-        public var uTSMode: String?
+        public var utsMode: String?
         @Named("UsernsMode")
         public var usernsMode: String?
         @Named("ShmSize")
@@ -175,10 +175,10 @@ extension Docker.Engine {
             ulimits: [Docker.Engine.HostConfig.Ulimits]? = nil,
             cpuCount: Int64? = nil,
             cpuPercent: Int64? = nil,
-            iOMaximumIOps: Int64? = nil,
-            iOMaximumBandwidth: Int64? = nil,
+            ioMaximumIops: Int64? = nil,
+            ioMaximumBandwidth: Int64? = nil,
             binds: [String]? = nil,
-            containerIDFile: String? = nil,
+            containerIdFile: String? = nil,
             logConfig: Docker.Engine.HostConfig.LogConfig? = nil,
             networkMode: String? = nil,
             portBindings: [String: [Docker.Engine.PortBinding]]? = nil,
@@ -208,7 +208,7 @@ extension Docker.Engine {
             securityOpt: [String]? = nil,
             storageOpt: [String: String]? = nil,
             tmpfs: [String: String]? = nil,
-            uTSMode: String? = nil,
+            utsMode: String? = nil,
             usernsMode: String? = nil,
             shmSize: Int64? = nil,
             sysctls: [String: String]? = nil,
@@ -246,10 +246,10 @@ extension Docker.Engine {
             self.ulimits = ulimits
             self.cpuCount = cpuCount
             self.cpuPercent = cpuPercent
-            self.iOMaximumIOps = iOMaximumIOps
-            self.iOMaximumBandwidth = iOMaximumBandwidth
+            self.ioMaximumIops = ioMaximumIops
+            self.ioMaximumBandwidth = ioMaximumBandwidth
             self.binds = binds
-            self.containerIDFile = containerIDFile
+            self.containerIdFile = containerIdFile
             self.logConfig = logConfig
             self.networkMode = networkMode
             self.portBindings = portBindings
@@ -279,7 +279,7 @@ extension Docker.Engine {
             self.securityOpt = securityOpt
             self.storageOpt = storageOpt
             self.tmpfs = tmpfs
-            self.uTSMode = uTSMode
+            self.utsMode = utsMode
             self.usernsMode = usernsMode
             self.shmSize = shmSize
             self.sysctls = sysctls

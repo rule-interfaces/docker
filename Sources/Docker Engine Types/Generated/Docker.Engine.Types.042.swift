@@ -9,7 +9,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Node: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Version")
         public var version: Docker.Engine.ObjectVersion?
         @Named("CreatedAt")
@@ -26,7 +26,7 @@ extension Docker.Engine {
         public var managerStatus: Docker.Engine.ManagerStatus?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -35,7 +35,7 @@ extension Docker.Engine {
             status: Docker.Engine.NodeStatus? = nil,
             managerStatus: Docker.Engine.ManagerStatus? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.version = version
             self.createdAt = createdAt
             self.updatedAt = updatedAt

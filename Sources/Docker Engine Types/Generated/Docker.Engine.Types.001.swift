@@ -12,7 +12,7 @@ extension Docker.Engine {
         @Named("Image")
         public var image: String?
         @Named("ImageID")
-        public var imageID: String?
+        public var imageId: String?
         @Named("ImageManifestDescriptor")
         public var imageManifestDescriptor: Docker.Engine.OCIDescriptor?
         @Named("Command")
@@ -44,7 +44,7 @@ extension Docker.Engine {
             id: String? = nil,
             names: [String]? = nil,
             image: String? = nil,
-            imageID: String? = nil,
+            imageId: String? = nil,
             imageManifestDescriptor: Docker.Engine.OCIDescriptor? = nil,
             command: String? = nil,
             created: Int64? = nil,
@@ -62,7 +62,7 @@ extension Docker.Engine {
             self.id = id
             self.names = names
             self.image = image
-            self.imageID = imageID
+            self.imageId = imageId
             self.imageManifestDescriptor = imageManifestDescriptor
             self.command = command
             self.created = created

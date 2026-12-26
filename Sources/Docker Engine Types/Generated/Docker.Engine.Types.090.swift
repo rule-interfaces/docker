@@ -8,20 +8,20 @@ extension Docker.Engine {
         @Named("Name")
         public var name: String?
         @Named("EndpointID")
-        public var endpointID: String?
+        public var endpointId: String?
         @Named("MacAddress")
         public var macAddress: String?
         @Named("IPv4Address")
-        public var iPv4Address: String?
+        public var ipv4Address: String?
         @Named("IPv6Address")
-        public var iPv6Address: String?
+        public var ipv6Address: String?
 
-        public init(name: String? = nil, endpointID: String? = nil, macAddress: String? = nil, iPv4Address: String? = nil, iPv6Address: String? = nil) {
+        public init(name: String? = nil, endpointId: String? = nil, macAddress: String? = nil, ipv4Address: String? = nil, ipv6Address: String? = nil) {
             self.name = name
-            self.endpointID = endpointID
+            self.endpointId = endpointId
             self.macAddress = macAddress
-            self.iPv4Address = iPv4Address
-            self.iPv6Address = iPv6Address
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
         }
     }
 }

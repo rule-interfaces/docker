@@ -9,7 +9,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ClusterVolume: Hashable, Sendable, JSON.Coded {
         @Named("ID")
-        public var iD: String?
+        public var id: String?
         @Named("Version")
         public var version: Docker.Engine.ObjectVersion?
         @Named("CreatedAt")
@@ -24,7 +24,7 @@ extension Docker.Engine {
         public var publishStatus: [Docker.Engine.ClusterVolume.PublishStatus]?
 
         public init(
-            iD: String? = nil,
+            id: String? = nil,
             version: Docker.Engine.ObjectVersion? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -32,7 +32,7 @@ extension Docker.Engine {
             info: Docker.Engine.ClusterVolume.Info? = nil,
             publishStatus: [Docker.Engine.ClusterVolume.PublishStatus]? = nil
         ) {
-            self.iD = iD
+            self.id = id
             self.version = version
             self.createdAt = createdAt
             self.updatedAt = updatedAt
@@ -86,14 +86,14 @@ extension Docker.Engine.ClusterVolume {
         @Named("VolumeContext")
         public var volumeContext: [String: String]?
         @Named("VolumeID")
-        public var volumeID: String?
+        public var volumeId: String?
         @Named("AccessibleTopology")
         public var accessibleTopology: [Docker.Engine.Topology]?
 
-        public init(capacityBytes: Int64? = nil, volumeContext: [String: String]? = nil, volumeID: String? = nil, accessibleTopology: [Docker.Engine.Topology]? = nil) {
+        public init(capacityBytes: Int64? = nil, volumeContext: [String: String]? = nil, volumeId: String? = nil, accessibleTopology: [Docker.Engine.Topology]? = nil) {
             self.capacityBytes = capacityBytes
             self.volumeContext = volumeContext
-            self.volumeID = volumeID
+            self.volumeId = volumeId
             self.accessibleTopology = accessibleTopology
         }
     }
@@ -103,14 +103,14 @@ extension Docker.Engine.ClusterVolume {
     @Coded(keys: .snake, nulls: .omitted)
     public struct PublishStatus: Hashable, Sendable, JSON.Coded {
         @Named("NodeID")
-        public var nodeID: String?
+        public var nodeId: String?
         @Named("State")
         public var state: Docker.Engine.ClusterVolume.PublishStatus.State?
         @Named("PublishContext")
         public var publishContext: [String: String]?
 
-        public init(nodeID: String? = nil, state: Docker.Engine.ClusterVolume.PublishStatus.State? = nil, publishContext: [String: String]? = nil) {
-            self.nodeID = nodeID
+        public init(nodeId: String? = nil, state: Docker.Engine.ClusterVolume.PublishStatus.State? = nil, publishContext: [String: String]? = nil) {
+            self.nodeId = nodeId
             self.state = state
             self.publishContext = publishContext
         }

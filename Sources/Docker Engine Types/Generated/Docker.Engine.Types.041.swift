@@ -51,13 +51,13 @@ extension Docker.Engine.Plugin.Config {
     @Coded(keys: .snake, nulls: .omitted)
     public struct User: Hashable, Sendable, JSON.Coded {
         @Named("UID")
-        public var uID: UInt32?
+        public var uid: UInt32?
         @Named("GID")
-        public var gID: UInt32?
+        public var gid: UInt32?
 
-        public init(uID: UInt32? = nil, gID: UInt32? = nil) {
-            self.uID = uID
-            self.gID = gID
+        public init(uid: UInt32? = nil, gid: UInt32? = nil) {
+            self.uid = uid
+            self.gid = gid
         }
     }
 }

@@ -20,9 +20,9 @@ extension Docker.Engine.Path.Networks.Create {
         ingress: Bool? = nil,
         configOnly: Bool? = nil,
         configFrom: Docker.Engine.ConfigReference? = nil,
-        iPAM: Docker.Engine.IPAM? = nil,
-        enableIPv4: Bool? = nil,
-        enableIPv6: Bool? = nil,
+        ipam: Docker.Engine.IPAM? = nil,
+        enableIpv4: Bool? = nil,
+        enableIpv6: Bool? = nil,
         options: [String: String]? = nil,
         labels: [String: String]? = nil
     ) async throws(Docker.Engine.Failure) -> Docker.Engine.NetworkCreateResponse {
@@ -36,9 +36,9 @@ extension Docker.Engine.Path.Networks.Create {
                 ingress: ingress,
                 configOnly: configOnly,
                 configFrom: configFrom,
-                iPAM: iPAM,
-                enableIPv4: enableIPv4,
-                enableIPv6: enableIPv6,
+                ipam: ipam,
+                enableIpv4: enableIpv4,
+                enableIpv6: enableIpv6,
                 options: options,
                 labels: labels
             )

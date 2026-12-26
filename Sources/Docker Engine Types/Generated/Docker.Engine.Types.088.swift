@@ -8,15 +8,15 @@ extension Docker.Engine {
         @Named("Subnet")
         public var subnet: String?
         @Named("IPRange")
-        public var iPRange: String?
+        public var ipRange: String?
         @Named("Gateway")
         public var gateway: String?
         @Named("AuxiliaryAddresses")
         public var auxiliaryAddresses: [String: String]?
 
-        public init(subnet: String? = nil, iPRange: String? = nil, gateway: String? = nil, auxiliaryAddresses: [String: String]? = nil) {
+        public init(subnet: String? = nil, ipRange: String? = nil, gateway: String? = nil, auxiliaryAddresses: [String: String]? = nil) {
             self.subnet = subnet
-            self.iPRange = iPRange
+            self.ipRange = ipRange
             self.gateway = gateway
             self.auxiliaryAddresses = auxiliaryAddresses
         }

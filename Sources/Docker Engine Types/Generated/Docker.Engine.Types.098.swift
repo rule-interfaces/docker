@@ -14,20 +14,20 @@ extension Docker.Engine {
         @Named("Engine")
         public var engine: Docker.Engine.EngineDescription?
         @Named("TLSInfo")
-        public var tLSInfo: Docker.Engine.TLSInfo?
+        public var tlsInfo: Docker.Engine.TLSInfo?
 
         public init(
             hostname: String? = nil,
             platform: Docker.Engine.Platform? = nil,
             resources: Docker.Engine.ResourceObject? = nil,
             engine: Docker.Engine.EngineDescription? = nil,
-            tLSInfo: Docker.Engine.TLSInfo? = nil
+            tlsInfo: Docker.Engine.TLSInfo? = nil
         ) {
             self.hostname = hostname
             self.platform = platform
             self.resources = resources
             self.engine = engine
-            self.tLSInfo = tLSInfo
+            self.tlsInfo = tlsInfo
         }
     }
 }

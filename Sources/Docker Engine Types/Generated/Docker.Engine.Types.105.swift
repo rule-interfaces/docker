@@ -8,11 +8,11 @@ extension Docker.Engine {
         @Named("Architecture")
         public var architecture: String?
         @Named("OS")
-        public var oS: String?
+        public var os: String?
 
-        public init(architecture: String? = nil, oS: String? = nil) {
+        public init(architecture: String? = nil, os: String? = nil) {
             self.architecture = architecture
-            self.oS = oS
+            self.os = os
         }
     }
 }

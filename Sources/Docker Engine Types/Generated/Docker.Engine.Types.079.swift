@@ -6,7 +6,7 @@ extension Docker.Engine {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SwarmInfo: Hashable, Sendable, JSON.Coded {
         @Named("NodeID")
-        public var nodeID: String?
+        public var nodeId: String?
         @Named("NodeAddr")
         public var nodeAddr: String?
         @Named("LocalNodeState")
@@ -25,7 +25,7 @@ extension Docker.Engine {
         public var cluster: Docker.Engine.ClusterInfo?
 
         public init(
-            nodeID: String? = nil,
+            nodeId: String? = nil,
             nodeAddr: String? = nil,
             localNodeState: Docker.Engine.SwarmInfo.LocalNodeState? = nil,
             controlAvailable: Bool? = nil,
@@ -35,7 +35,7 @@ extension Docker.Engine {
             managers: Int64? = nil,
             cluster: Docker.Engine.ClusterInfo? = nil
         ) {
-            self.nodeID = nodeID
+            self.nodeId = nodeId
             self.nodeAddr = nodeAddr
             self.localNodeState = localNodeState
             self.controlAvailable = controlAvailable
