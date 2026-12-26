@@ -23,6 +23,7 @@
     "GET /containers/{id}/top": "containers(_:).top.get",
     "GET /distribution/{name}/json": "distribution(_:).json.get",
     "GET /events": "events.get",
+    "GET /events (stream)": "events.getStream",
     "GET /exec/{id}/json": "exec(_:).json.get",
     "GET /images/get": "images.get.get",
     "GET /images/json": "images.json.list",
@@ -99,7 +100,7 @@
     "POST /services/create": "services.create.create",
     "POST /services/{id}/update": "services(_:).update",
     "POST /session": "session.create",
-    "POST /swarm/init": "swarm.initial.create",
+    "POST /swarm/init": "swarm.init.create",
     "POST /swarm/join": "swarm.join.create",
     "POST /swarm/leave": "swarm.leave.create",
     "POST /swarm/unlock": "swarm.unlock.create",
@@ -108,6 +109,346 @@
     "POST /volumes/prune": "volumes.prune.create",
     "PUT /containers/{id}/archive": "containers(_:).archive.replace",
     "PUT /volumes/{name}": "volumes(_:).replace"
+  },
+  "cases": {
+    "Docker.Engine.API.Build.Request.CreateQuery.Version": {
+      "1": "_1",
+      "2": "_2"
+    },
+    "Docker.Engine.API.Containers.Request.WaitQuery.Condition": {
+      "next-exit": "nextExit",
+      "not-running": "notRunning",
+      "removed": "removed"
+    },
+    "Docker.Engine.API.Nodes.Request.Update.Availability": {
+      "active": "active",
+      "drain": "drain",
+      "pause": "pause"
+    },
+    "Docker.Engine.API.Nodes.Request.Update.Role": {
+      "manager": "manager",
+      "worker": "worker"
+    },
+    "Docker.Engine.API.Ping.Reply.GetHeaders.Values.Swarm": {
+      "active/manager": "activeManager",
+      "active/worker": "activeWorker",
+      "error": "error",
+      "inactive": "inactive",
+      "locked": "locked",
+      "pending": "pending"
+    },
+    "Docker.Engine.API.Ping.Reply.HeadHeaders.Values.Swarm": {
+      "active/manager": "activeManager",
+      "active/worker": "activeWorker",
+      "error": "error",
+      "inactive": "inactive",
+      "locked": "locked",
+      "pending": "pending"
+    },
+    "Docker.Engine.API.Services.Create.Request.Create.RollbackConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause"
+    },
+    "Docker.Engine.API.Services.Create.Request.Create.RollbackConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.API.Services.Create.Request.Create.UpdateConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause",
+      "rollback": "rollback"
+    },
+    "Docker.Engine.API.Services.Create.Request.Create.UpdateConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.API.Services.Request.Update.RollbackConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause"
+    },
+    "Docker.Engine.API.Services.Request.Update.RollbackConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.API.Services.Request.Update.UpdateConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause",
+      "rollback": "rollback"
+    },
+    "Docker.Engine.API.Services.Request.Update.UpdateConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.API.Services.Request.UpdateQuery.RegistryAuthFrom": {
+      "previous-spec": "previousSpec",
+      "spec": "spec"
+    },
+    "Docker.Engine.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue": {
+      "cfssl": "cfssl"
+    },
+    "Docker.Engine.API.System.Df.Request.GetQuery.TypeValue": {
+      "build-cache": "buildCache",
+      "container": "container",
+      "image": "image",
+      "volume": "volume"
+    },
+    "Docker.Engine.ClusterVolume.PublishStatus.State": {
+      "pending-controller-unpublish": "pendingControllerUnpublish",
+      "pending-node-unpublish": "pendingNodeUnpublish",
+      "pending-publish": "pendingPublish",
+      "published": "published"
+    },
+    "Docker.Engine.ClusterVolumeSpec.AccessMode.Availability": {
+      "active": "active",
+      "drain": "drain",
+      "pause": "pause"
+    },
+    "Docker.Engine.ClusterVolumeSpec.AccessMode.Scope": {
+      "multi": "multi",
+      "single": "single"
+    },
+    "Docker.Engine.ClusterVolumeSpec.AccessMode.Sharing": {
+      "all": "all",
+      "none": "none",
+      "onewriter": "onewriter",
+      "readonly": "readonly"
+    },
+    "Docker.Engine.ContainerState.Status": {
+      "created": "created",
+      "dead": "dead",
+      "exited": "exited",
+      "paused": "paused",
+      "removing": "removing",
+      "restarting": "restarting",
+      "running": "running"
+    },
+    "Docker.Engine.ContainerSummary.Health.Status": {
+      "healthy": "healthy",
+      "none": "none",
+      "starting": "starting",
+      "unhealthy": "unhealthy"
+    },
+    "Docker.Engine.ContainerSummary.State": {
+      "created": "created",
+      "dead": "dead",
+      "exited": "exited",
+      "paused": "paused",
+      "removing": "removing",
+      "restarting": "restarting",
+      "running": "running"
+    },
+    "Docker.Engine.EndpointPortConfig.ProtocolValue": {
+      "sctp": "sctp",
+      "tcp": "tcp",
+      "udp": "udp"
+    },
+    "Docker.Engine.EndpointPortConfig.PublishMode": {
+      "host": "host",
+      "ingress": "ingress"
+    },
+    "Docker.Engine.EndpointSpec.Mode": {
+      "dnsrr": "dnsrr",
+      "vip": "vip"
+    },
+    "Docker.Engine.EventMessage.Scope": {
+      "local": "local",
+      "swarm": "swarm"
+    },
+    "Docker.Engine.EventMessage.TypeValue": {
+      "builder": "builder",
+      "config": "config",
+      "container": "container",
+      "daemon": "daemon",
+      "image": "image",
+      "network": "network",
+      "node": "node",
+      "plugin": "plugin",
+      "secret": "secret",
+      "service": "service",
+      "volume": "volume"
+    },
+    "Docker.Engine.Health.Status": {
+      "healthy": "healthy",
+      "none": "none",
+      "starting": "starting",
+      "unhealthy": "unhealthy"
+    },
+    "Docker.Engine.HostConfig.CgroupnsMode": {
+      "host": "host",
+      "private": "private"
+    },
+    "Docker.Engine.HostConfig.Isolation": {
+      "default": "default",
+      "hyperv": "hyperv",
+      "process": "process"
+    },
+    "Docker.Engine.HostConfig.LogConfig.TypeValue": {
+      "awslogs": "awslogs",
+      "etwlogs": "etwlogs",
+      "fluentd": "fluentd",
+      "gelf": "gelf",
+      "journald": "journald",
+      "json-file": "jsonFile",
+      "local": "local",
+      "none": "none",
+      "splunk": "splunk",
+      "syslog": "syslog"
+    },
+    "Docker.Engine.ImageManifestSummary.Kind": {
+      "attestation": "attestation",
+      "image": "image",
+      "unknown": "unknown"
+    },
+    "Docker.Engine.ManagerStatus.Reachability": {
+      "reachable": "reachable",
+      "unknown": "unknown",
+      "unreachable": "unreachable"
+    },
+    "Docker.Engine.Mount.BindOptions.Propagation": {
+      "private": "private",
+      "rprivate": "rprivate",
+      "rshared": "rshared",
+      "rslave": "rslave",
+      "shared": "shared",
+      "slave": "slave"
+    },
+    "Docker.Engine.NodeSpec.Availability": {
+      "active": "active",
+      "drain": "drain",
+      "pause": "pause"
+    },
+    "Docker.Engine.NodeSpec.Role": {
+      "manager": "manager",
+      "worker": "worker"
+    },
+    "Docker.Engine.NodeStatus.State": {
+      "disconnected": "disconnected",
+      "down": "down",
+      "ready": "ready",
+      "unknown": "unknown"
+    },
+    "Docker.Engine.PortSummary.TypeValue": {
+      "sctp": "sctp",
+      "tcp": "tcp",
+      "udp": "udp"
+    },
+    "Docker.Engine.RestartPolicy.Name": {
+      "always": "always",
+      "no": "no",
+      "on-failure": "onFailure",
+      "unless-stopped": "unlessStopped"
+    },
+    "Docker.Engine.Service.UpdateStatus.State": {
+      "completed": "completed",
+      "paused": "paused",
+      "updating": "updating"
+    },
+    "Docker.Engine.ServiceSpec.RollbackConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause"
+    },
+    "Docker.Engine.ServiceSpec.RollbackConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.ServiceSpec.UpdateConfig.FailureAction": {
+      "continue": "continue",
+      "pause": "pause",
+      "rollback": "rollback"
+    },
+    "Docker.Engine.ServiceSpec.UpdateConfig.Order": {
+      "start-first": "startFirst",
+      "stop-first": "stopFirst"
+    },
+    "Docker.Engine.SignatureIdentity.SignatureType": {
+      "bundle-v0.3": "bundleV03",
+      "simplesigning-v1": "simplesigningV1"
+    },
+    "Docker.Engine.SignatureTimestamp.TypeValue": {
+      "TimestampAuthority": "timestampAuthority",
+      "Tlog": "tlog"
+    },
+    "Docker.Engine.SwarmInfo.LocalNodeState": {
+      "active": "active",
+      "error": "error",
+      "inactive": "inactive",
+      "locked": "locked",
+      "pending": "pending"
+    },
+    "Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue": {
+      "cfssl": "cfssl"
+    },
+    "Docker.Engine.SystemInfo.CgroupDriver": {
+      "cgroupfs": "cgroupfs",
+      "none": "none",
+      "systemd": "systemd"
+    },
+    "Docker.Engine.SystemInfo.CgroupVersion": {
+      "1": "_1",
+      "2": "_2"
+    },
+    "Docker.Engine.SystemInfo.Isolation": {
+      "default": "default",
+      "hyperv": "hyperv",
+      "process": "process"
+    },
+    "Docker.Engine.Task.DesiredState": {
+      "accepted": "accepted",
+      "allocated": "allocated",
+      "assigned": "assigned",
+      "complete": "complete",
+      "failed": "failed",
+      "new": "new",
+      "orphaned": "orphaned",
+      "pending": "pending",
+      "preparing": "preparing",
+      "ready": "ready",
+      "rejected": "rejected",
+      "remove": "remove",
+      "running": "running",
+      "shutdown": "shutdown",
+      "starting": "starting"
+    },
+    "Docker.Engine.TaskSpec.ContainerSpec.Isolation": {
+      "default": "default",
+      "hyperv": "hyperv",
+      "process": "process"
+    },
+    "Docker.Engine.TaskSpec.ContainerSpec.Privileges.AppArmor.Mode": {
+      "default": "default",
+      "disabled": "disabled"
+    },
+    "Docker.Engine.TaskSpec.ContainerSpec.Privileges.Seccomp.Mode": {
+      "custom": "custom",
+      "default": "default",
+      "unconfined": "unconfined"
+    },
+    "Docker.Engine.TaskSpec.RestartPolicy.Condition": {
+      "any": "any",
+      "none": "none",
+      "on-failure": "onFailure"
+    },
+    "Docker.Engine.TaskStatus.State": {
+      "accepted": "accepted",
+      "allocated": "allocated",
+      "assigned": "assigned",
+      "complete": "complete",
+      "failed": "failed",
+      "new": "new",
+      "orphaned": "orphaned",
+      "pending": "pending",
+      "preparing": "preparing",
+      "ready": "ready",
+      "rejected": "rejected",
+      "remove": "remove",
+      "running": "running",
+      "shutdown": "shutdown",
+      "starting": "starting"
+    },
+    "Docker.Engine.Volume.Scope": {
+      "global": "global",
+      "local": "local"
+    }
   },
   "nested": [
     "Docker.Engine.API.Auth.Request.Create",
@@ -123,6 +464,8 @@
     "Docker.Engine.API.Configs.Request.ListQuery",
     "Docker.Engine.API.Configs.Request.Update",
     "Docker.Engine.API.Configs.Request.UpdateQuery",
+    "Docker.Engine.API.Containers.Archive.Reply.HeadHeaders",
+    "Docker.Engine.API.Containers.Archive.Reply.HeadHeaders.Values",
     "Docker.Engine.API.Containers.Archive.Request.GetQuery",
     "Docker.Engine.API.Containers.Archive.Request.HeadQuery",
     "Docker.Engine.API.Containers.Archive.Request.ReplaceQuery",
@@ -159,7 +502,7 @@
     "Docker.Engine.API.Images.Create.Request.CreateHeaders.Values",
     "Docker.Engine.API.Images.Create.Request.CreateQuery",
     "Docker.Engine.API.Images.Get.Request.GetNameQuery",
-    "Docker.Engine.API.Images.Get.Request.GetQueryQuery",
+    "Docker.Engine.API.Images.Get.Request.GetQuery",
     "Docker.Engine.API.Images.History.Request.ListQuery",
     "Docker.Engine.API.Images.Json.Request.GetQuery",
     "Docker.Engine.API.Images.Json.Request.ListQuery",
@@ -186,6 +529,12 @@
     "Docker.Engine.API.Nodes.Request.Update.Availability",
     "Docker.Engine.API.Nodes.Request.Update.Role",
     "Docker.Engine.API.Nodes.Request.UpdateQuery",
+    "Docker.Engine.API.Ping.Reply.GetHeaders",
+    "Docker.Engine.API.Ping.Reply.GetHeaders.Values",
+    "Docker.Engine.API.Ping.Reply.GetHeaders.Values.Swarm",
+    "Docker.Engine.API.Ping.Reply.HeadHeaders",
+    "Docker.Engine.API.Ping.Reply.HeadHeaders.Values",
+    "Docker.Engine.API.Ping.Reply.HeadHeaders.Values.Swarm",
     "Docker.Engine.API.Plugins.Create.Request.CreateQuery",
     "Docker.Engine.API.Plugins.Privileges.Request.ListQuery",
     "Docker.Engine.API.Plugins.Pull.Request.CreateHeaders",
@@ -239,6 +588,7 @@
     "Docker.Engine.API.Swarm.Update.Request.Create",
     "Docker.Engine.API.Swarm.Update.Request.Create.CAConfig",
     "Docker.Engine.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs",
+    "Docker.Engine.API.Swarm.Update.Request.Create.CAConfig.ExternalCAs.ProtocolValue",
     "Docker.Engine.API.Swarm.Update.Request.Create.Dispatcher",
     "Docker.Engine.API.Swarm.Update.Request.Create.EncryptionConfig",
     "Docker.Engine.API.Swarm.Update.Request.Create.Orchestration",
@@ -255,7 +605,7 @@
     "Docker.Engine.API.Volumes.Prune.Reply.Create",
     "Docker.Engine.API.Volumes.Prune.Request.CreateQuery",
     "Docker.Engine.API.Volumes.Request.DeleteQuery",
-    "Docker.Engine.API.Volumes.Request.GetQueryQuery",
+    "Docker.Engine.API.Volumes.Request.GetQuery",
     "Docker.Engine.API.Volumes.Request.Replace",
     "Docker.Engine.API.Volumes.Request.ReplaceQuery",
     "Docker.Engine.ClusterVolume.Info",
@@ -307,7 +657,7 @@
     "Docker.Engine.NodeStatus.State",
     "Docker.Engine.Plugin.Config",
     "Docker.Engine.Plugin.Config.Args",
-    "Docker.Engine.Plugin.Config.InterfaceValue",
+    "Docker.Engine.Plugin.Config.Interface",
     "Docker.Engine.Plugin.Config.Linux",
     "Docker.Engine.Plugin.Config.Network",
     "Docker.Engine.Plugin.Config.Rootfs",
@@ -338,6 +688,7 @@
     "Docker.Engine.SwarmInfo.LocalNodeState",
     "Docker.Engine.SwarmSpec.CAConfig",
     "Docker.Engine.SwarmSpec.CAConfig.ExternalCAs",
+    "Docker.Engine.SwarmSpec.CAConfig.ExternalCAs.ProtocolValue",
     "Docker.Engine.SwarmSpec.Dispatcher",
     "Docker.Engine.SwarmSpec.EncryptionConfig",
     "Docker.Engine.SwarmSpec.Orchestration",
@@ -409,6 +760,7 @@
     "GET /containers/{id}/top": "containers.top.get(id:_:)",
     "GET /distribution/{name}/json": "distribution.json.get(name:)",
     "GET /events": "events.get(_:)",
+    "GET /events (stream)": "events.getStream(_:)",
     "GET /exec/{id}/json": "exec.json.get(id:)",
     "GET /images/get": "images.get.get(_:)",
     "GET /images/json": "images.json.list(_:)",
@@ -485,7 +837,7 @@
     "POST /services/create": "services.create.create(_:_:)",
     "POST /services/{id}/update": "services.update(id:_:_:_:)",
     "POST /session": "session.create()",
-    "POST /swarm/init": "swarm.initial.create(_:)",
+    "POST /swarm/init": "swarm.init.create(_:)",
     "POST /swarm/join": "swarm.join.create(_:)",
     "POST /swarm/leave": "swarm.leave.create(_:)",
     "POST /swarm/unlock": "swarm.unlock.create(_:)",
@@ -519,6 +871,7 @@
     "ContainerCreateResponse": "ContainerCreateResponse",
     "ContainerInspectResponse": "ContainerInspectResponse",
     "ContainerMemoryStats": "ContainerMemoryStats",
+    "ContainerNetworkStats": "ContainerNetworkStats",
     "ContainerPidsStats": "ContainerPidsStats",
     "ContainerState": "ContainerState",
     "ContainerStatsResponse": "ContainerStatsResponse",

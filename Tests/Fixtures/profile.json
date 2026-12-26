@@ -1,1 +1,19 @@
-{"namespace": "Docker.Engine", "oneModule": true, "placeholders": ["/paths/~1swarm~1unlockkey/get/responses/200/schema/example/UnlockKey", "/paths/~1swarm~1unlock/post/parameters/0/schema/example/UnlockKey"]}
+{
+  "namespace": "Docker.Engine",
+  "placeholders": [
+    "/paths/~1swarm~1unlockkey/get/responses/200/schema/example/UnlockKey",
+    "/paths/~1swarm~1unlock/post/parameters/0/schema/example/UnlockKey"
+  ],
+  "corrections": {
+    "definitions": {
+      "ContainerStatsResponse": {
+        "properties": {
+          "networks": {
+            "type": "object",
+            "description": "Network statistics for the container per interface. Docker's description states additionalProperties without a type here; it is an object."
+          }
+        }
+      }
+    }
+  }
+}
